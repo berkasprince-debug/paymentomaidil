@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment om aidil</title>
+    <style>
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #1a1a1a;
+            --accent-color: #6366f1;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .payment-container {
+            background: var(--secondary-color);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .payment-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .payment-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .payment-method:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .payment-method.selected {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent-color);
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color), #4f46e5);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .method-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .method-details {
+            padding-left: 52px;
+        }
+        
+        .account-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 8px 0;
+            letter-spacing: 1px;
+        }
+        
+        .account-name {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #4f46e5;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 20px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .instructions li {
+            margin-bottom: 6px;
+        }
+        
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 480px) {
+            .payment-container {
+                padding: 20px;
+            }
+            
+            .payment-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .method-details {
+                padding-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>Payment Gateway</h1>
+            <p>Pilih metode pembayaran yang tersedia</p>
+        </div>
+        
+        <div class="payment-methods">
+            <div class="payment-method" onclick="selectMethod(this)">
+                <div class="method-header">
+                    <div class="method-icon">D</div>
+                    <div class="method-name">DANA</div>
+                </div>
+                <div class="method-details">
+                    <div class="account-number" id="dana-number">083159036819</div>
+                    <div class="account-name">A/N: MUH** AID**</div>
+                    <button class="copy-btn" onclick="copyToClipboard('dana-number')">Salin Nomor</button>
+                </div>
+            </div>
+            
+            <div class="payment-method" onclick="selectMethod(this)">
+                <div class="method-header">
+                    <div class="method-icon">G</div>
+                    <div class="method-name">GOPAY</div>
+                </div>
+                <div class="method-details">
+                    <div class="account-number" id="gopay-number">083159036819</div>
+                    <div class="account-name">A/N: MUH** AID**</div>
+                    <button class="copy-btn" onclick="copyToClipboard('gopay-number')">Salin Nomor</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>Instruksi Pembayaran:</h3>
+            <ol>
+                <li>Pilih metode pembayaran di atas</li>
+                <li>Salin nomor dengan klik tombol "Salin Nomor"</li>
+                <li>Buka aplikasi DANA/GoPay dan transfer sesuai nominal</li>
+                <li>Simpan bukti transfer sebagai verifikasi</li>
+            </ol>
+        </div>
+        
+        <div class="success-message" id="success-message">
+            Nomor berhasil disalin!
+        </div>
+    </div>
+
+    <script>
+        function selectMethod(element) {
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const message = document.getElementById('success-message');
+                message.style.display = 'block';
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 3000);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+        
+        // Select first method by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.payment-method').classList.add('selected');
+        });
+    </script>
+</body>
+</html>
